@@ -4,26 +4,25 @@ import org.telegram.telegrambots.longpolling.util.LongPollingSingleThreadUpdateC
 import org.telegram.telegrambots.meta.api.objects.Update;
 import org.telegram.telegrambots.meta.generics.TelegramClient;
 
-import com.example.userCommand.Info;
+import com.example.userCommand.Help;
+import com.example.userCommand.Information;
 import com.example.userCommand.Rules;
 import com.example.userCommand.Start;
-import com.example.userCommand.UserID;
 
 public class MyBot implements LongPollingSingleThreadUpdateConsumer{
     TelegramClient telegramClient;
     private final Start start;
-    private final UserID userID;
     private final Rules rules;
-    private final Info info;
-    
+    private final Information info;
+    private final Help help;
 
     public MyBot(String botToken) {
     telegramClient = new OkHttpTelegramClient(botToken);
 
     start = new Start(telegramClient);
-    userID = new UserID(telegramClient);
     rules = new Rules(telegramClient);
-    info = new Info(telegramClient);
+    info = new Information(telegramClient);
+    help = new Help(telegramClient);
     }
 
     @Override
@@ -32,11 +31,11 @@ public class MyBot implements LongPollingSingleThreadUpdateConsumer{
             String userText = update.getMessage().getText();
             if(userText.equals("/start")){
                 start.start(update.getMessage());}
-            else if(userText.equals("/id")){
-                userID.userID(update.getMessage());}
-            else if(userText.equals("/rules")){
-                rules.rules(update.getMessage());}
+            else if(userText.equals("/help")){
+                help.help(update.getMessage());}
             else if(userText.equals("/info")){
                 info.info(update.getMessage());}
+            else if(userText.equals("/rules")){
+                rules.rules(update.getMessage());}
             
 }}}
