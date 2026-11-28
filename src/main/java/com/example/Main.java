@@ -8,8 +8,9 @@ public class Main {
         TelegramBotsLongPollingApplication bot = new TelegramBotsLongPollingApplication();
         String botToken = System.getenv("BOT_TOKEN");
         if (botToken == null || botToken.isBlank()) {
-        throw new IllegalStateException("Переменная BOT_TOKEN не найдена");
+        throw new IllegalStateException("Переменная BOT_TOKEN не найдена"); 
         }
+
         try {
             bot.registerBot(botToken, new MyBot(botToken));
         } catch (TelegramApiException e) {
@@ -20,6 +21,4 @@ public class Main {
             Thread.currentThread().join();
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-        }
-   }
-}
+}}}
