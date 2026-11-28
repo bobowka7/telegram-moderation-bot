@@ -4,6 +4,7 @@ import org.telegram.telegrambots.client.okhttp.OkHttpTelegramClient;
 import org.telegram.telegrambots.longpolling.util.LongPollingSingleThreadUpdateConsumer;
 import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
 import org.telegram.telegrambots.meta.api.objects.Update;
+import org.telegram.telegrambots.meta.api.objects.message.Message;
 import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 import org.telegram.telegrambots.meta.generics.TelegramClient;
 
@@ -33,6 +34,8 @@ public class MyBot implements LongPollingSingleThreadUpdateConsumer{
                     info(update);
             } else if(userText.equals("/rules")){
                 rules(update);
+            } else if(userText.equals("/id")){
+                userId(update.getMessage());
             }
         }
     }
@@ -72,4 +75,20 @@ public class MyBot implements LongPollingSingleThreadUpdateConsumer{
 
         }
     }
+
+    public void userId(Message message){
+        long userId = message.getFrom().getId();
+        String userText1 = "Ваш ID: "+ userId;
+        Long chatId = message.getChatId();
+        if(message.hasText() && message.getText().equals("/id")){
+                SendMessage message1 = SendMessage
+                .builder()
+                .chatId(chatId)
+                .text(userText1)
+                .build();
+
+            try { telegramClient.execute(message1); } 
+            catch (TelegramApiException e) { System.out.println("Предусмотрено"); }
+            }
+        }
     }
