@@ -4,6 +4,9 @@ import org.telegram.telegrambots.longpolling.util.LongPollingSingleThreadUpdateC
 import org.telegram.telegrambots.meta.api.objects.Update;
 import org.telegram.telegrambots.meta.generics.TelegramClient;
 
+import com.example.adminCommand.Ban;
+import com.example.adminCommand.Kick;
+import com.example.adminCommand.Unban;
 import com.example.userCommand.Help;
 import com.example.userCommand.Information;
 import com.example.userCommand.Rules;
@@ -15,6 +18,9 @@ public class MyBot implements LongPollingSingleThreadUpdateConsumer{
     private final Rules rules;
     private final Information info;
     private final Help help;
+    private final Kick kick;
+    private final Ban ban;
+    private final Unban unban;
 
     public MyBot(String botToken) {
     telegramClient = new OkHttpTelegramClient(botToken);
@@ -23,6 +29,9 @@ public class MyBot implements LongPollingSingleThreadUpdateConsumer{
     rules = new Rules(telegramClient);
     info = new Information(telegramClient);
     help = new Help(telegramClient);
+    kick = new Kick(telegramClient);
+    ban = new Ban(telegramClient);
+    unban = new Unban(telegramClient);
     }
 
     @Override
@@ -37,5 +46,11 @@ public class MyBot implements LongPollingSingleThreadUpdateConsumer{
                 info.info(update.getMessage());}
             else if(userText.equals("/rules")){
                 rules.rules(update.getMessage());}
+            else if(userText.equals("/kick")){
+                kick.kick(update.getMessage());}
+            else if(userText.equals("/ban")){
+                ban.ban(update.getMessage());}
+            else if(userText.equals("/unban")){
+                unban.unban(update.getMessage());}
             
 }}}

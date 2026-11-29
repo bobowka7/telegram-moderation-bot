@@ -21,7 +21,7 @@ public class MessageSender {
         try {
             telegramClient.execute(message);
         } catch (TelegramApiException e) {
-            System.out.println("Предусмотрено");
+            System.out.println(e.getMessage());
         }
     }
 }
