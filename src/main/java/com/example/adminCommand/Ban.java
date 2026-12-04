@@ -16,25 +16,26 @@ public class Ban {
         long chatID = message.getChatId();
         long userID;
         long senderID = message.getFrom().getId();
-        String text2 = "<b>Ошибка!</b> <i>Используйте команду ответом на сообщение!</i>";
-        String text3 = "<b>Ошибка!</b> <i>Вы пытаетесь заблокировать самого себя!</i>";
+        String text_replyError = "<b>Ошибка!</b> <i>Используйте команду ответом на сообщение!</i>";
+        String text_error = "<b>Ошибка!</b> <i>Вы пытаетесь заблокировать самого себя!</i>";
         if(message.getReplyToMessage() != null){
             userID = message.getReplyToMessage().getFrom().getId();
-            String text = "Администратор @"+message.getFrom().getUserName()+" заблокировал пользователя @"+message.getReplyToMessage().getFrom().getUserName();
+            String text_ban = "Администратор @"+message.getFrom().getUserName()+" заблокировал пользователя @"+message.getReplyToMessage().getFrom().getUserName();
                 if(userID == senderID){
-                    SendMessage sms = SendMessage
+                    SendMessage error_text = SendMessage
                     .builder()
                     .chatId(chatID)
-                    .text(text3)
+                    .text(text_error)
                     .parseMode("HTML")
                     .build();
 
                 try {
-                    telegramClient.execute(sms);
+                    telegramClient.execute(error_text);
                 } catch (TelegramApiException e) {
                     System.out.println(e.getMessage());
                 }
-                return; }
+                return; 
+            }
                 
             BanChatMember ban = BanChatMember
             .builder()
@@ -42,30 +43,30 @@ public class Ban {
             .userId(userID)
             .build();
             
-            SendMessage sms2 = SendMessage
+            SendMessage ban_text = SendMessage
             .builder()
             .chatId(chatID)
-            .text(text)
+            .text(text_ban)
             .parseMode("HTML")
             .build();
 
             try {
                 telegramClient.execute(ban);
-                telegramClient.execute(sms2);
+                telegramClient.execute(ban_text);
             } catch (TelegramApiException e) {
                 System.out.println(e.getMessage());
             }
 
         } else{
-            SendMessage sms3 = SendMessage
+            SendMessage replyError_text = SendMessage
             .builder()
             .chatId(chatID)
-            .text(text2)
+            .text(text_replyError)
             .parseMode("HTML")
             .build();
 
             try {
-                telegramClient.execute(sms3);
+                telegramClient.execute(replyError_text);
             } catch (TelegramApiException e) {
                 System.out.println(e.getMessage());
             }

@@ -16,21 +16,21 @@ public class Kick{
     public void kick(Message message){
         long chatID = message.getChatId();
         long senderID = message.getFrom().getId();
-        String text2 = "<b>Ошибка!</b> <i>Используйте команду ответом на сообщение!</i>";
-        String text3 = "<b>Ошибка!</b> <i>Вы пытаетесь кикнуть самого себя!</i>";
+        String text_replyError = "<b>Ошибка!</b> <i>Используйте команду ответом на сообщение!</i>";
+        String text_error = "<b>Ошибка!</b> <i>Вы пытаетесь кикнуть самого себя!</i>";
         if(message.getReplyToMessage() != null){
             long userID = message.getReplyToMessage().getFrom().getId();
-            String text = "Пользователь @"+message.getFrom().getUserName()+" кикнул пользователя @"+message.getReplyToMessage().getFrom().getUserName();
+            String text_kick = "Пользователь @"+message.getFrom().getUserName()+" кикнул пользователя @"+message.getReplyToMessage().getFrom().getUserName();
             if(userID == senderID){
-                SendMessage message1 = SendMessage
+                SendMessage error_text = SendMessage
                     .builder()
                     .chatId(chatID)
-                    .text(text3)
+                    .text(text_error)
                     .parseMode("HTML")
                     .build();
 
             try {
-                telegramClient.execute(message1);
+                telegramClient.execute(error_text);
             } catch (TelegramApiException e) {
                 System.out.println(e.getMessage());
             }
@@ -49,32 +49,33 @@ public class Kick{
             .userId(userID)
             .build();
 
-            SendMessage message2 = SendMessage
+            SendMessage kick_text = SendMessage
             .builder()
             .chatId(chatID)
-            .text(text)
+            .text(text_kick)
             .build();
         
         try {
             telegramClient.execute(ban);
             telegramClient.execute(unban);
-            telegramClient.execute(message2);
+            telegramClient.execute(kick_text);
         } catch (TelegramApiException e) {
             System.out.println(e.getMessage());
         }
 
         } else{
-            SendMessage message3 = SendMessage
+            SendMessage replyError_text = SendMessage
             .builder()
             .chatId(chatID)
-            .text(text2)
+            .text(text_replyError)
             .parseMode("HTML")
             .build();
 
         try {
-            telegramClient.execute(message3);
+            telegramClient.execute(replyError_text);
         } catch (TelegramApiException e) {
             System.out.println(e.getMessage());
+            }
         }
-        }
-    }}
+    }
+}

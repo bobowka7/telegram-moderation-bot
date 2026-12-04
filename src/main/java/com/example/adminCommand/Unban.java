@@ -16,22 +16,22 @@ public class Unban{
         long chatID = message.getChatId();
         long senderID = message.getFrom().getId();
         Long userID;
-        String text;
-        String text2;
-        String text3;
+        String text_unban;
+        String text_replyError;
+        String text_error;
         if(message.getReplyToMessage() != null){
             userID = message.getReplyToMessage().getFrom().getId();
-            text = "Администратор @"+message.getFrom().getUserName()+" разблокировал пользователя @"+message.getReplyToMessage().getFrom().getUserName();
+            text_unban = "Администратор @"+message.getFrom().getUserName()+" разблокировал пользователя @"+message.getReplyToMessage().getFrom().getUserName();
             if(userID == senderID){
-                text3 = "<b>Ошибка!</b> <i>Вы не в бане!</i>";
-                SendMessage message1 = SendMessage
+                text_error = "<b>Ошибка!</b> <i>Вы не в бане!</i>";
+                SendMessage error_text = SendMessage
                 .builder()
                 .chatId(chatID)
-                .text(text3)
+                .text(text_error)
                 .parseMode("HTML")
                 .build();
             try {
-                telegramClient.execute(message1);
+                telegramClient.execute(error_text);
             } catch (TelegramApiException e) {
                 System.out.println(e.getMessage());
             }
@@ -45,29 +45,29 @@ public class Unban{
             .onlyIfBanned(true)
             .build();
             
-            SendMessage message2 = SendMessage
+            SendMessage unban_text = SendMessage
             .builder()
             .chatId(chatID)
-            .text(text)
+            .text(text_unban)
             .parseMode("HTML")
             .build();
 
             try {
                 telegramClient.execute(unban);
-                telegramClient.execute(message2);
+                telegramClient.execute(unban_text);
             } catch (TelegramApiException e) {
                 System.out.println(e.getMessage());
             }
         } else{
-            text2 = "Ошибка! Используйте команду ответом на сообщение!";
-            SendMessage message3 = SendMessage
+            text_replyError = "Ошибка! Используйте команду ответом на сообщение!";
+            SendMessage replyError_text = SendMessage
             .builder()
             .chatId(chatID)
-            .text(text2)
+            .text(text_replyError)
             .build();
 
             try {
-                telegramClient.execute(message3);
+                telegramClient.execute(replyError_text);
             } catch (TelegramApiException e) {
                 System.out.println(e.getMessage());
             }
