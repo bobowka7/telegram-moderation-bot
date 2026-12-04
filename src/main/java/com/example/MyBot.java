@@ -6,7 +6,9 @@ import org.telegram.telegrambots.meta.generics.TelegramClient;
 
 import com.example.adminCommand.Ban;
 import com.example.adminCommand.Kick;
+import com.example.adminCommand.Mute;
 import com.example.adminCommand.Unban;
+import com.example.adminCommand.Unmute;
 import com.example.userCommand.Help;
 import com.example.userCommand.Information;
 import com.example.userCommand.Rules;
@@ -21,6 +23,8 @@ public class MyBot implements LongPollingSingleThreadUpdateConsumer{
     private final Kick kick;
     private final Ban ban;
     private final Unban unban;
+    private final Mute mute;
+    private final Unmute unmute;
 
     public MyBot(String botToken) {
     telegramClient = new OkHttpTelegramClient(botToken);
@@ -32,6 +36,8 @@ public class MyBot implements LongPollingSingleThreadUpdateConsumer{
     kick = new Kick(telegramClient);
     ban = new Ban(telegramClient);
     unban = new Unban(telegramClient);
+    mute = new Mute(telegramClient);
+    unmute = new Unmute(telegramClient);
     }
 
     @Override
@@ -52,5 +58,9 @@ public class MyBot implements LongPollingSingleThreadUpdateConsumer{
                 ban.ban(update.getMessage());}
             else if(userText.equals("/unban")){
                 unban.unban(update.getMessage());}
+            else if(userText.equals("/mute")){
+                mute.mute(update.getMessage());}
+            else if(userText.equals("/unmute")){
+                unmute.unmute(update.getMessage());}
             
 }}}
